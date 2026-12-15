@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld('cloudAgent', {
   openHandlersFolder: () => ipcRenderer.invoke('handlers:open-folder'),
   openDocs: (page) => ipcRenderer.invoke('docs:open', page),
   getActivity: () => ipcRenderer.invoke('activity:list'),
+  testVoice: () => ipcRenderer.invoke('voice:test'),
   onActivity: (callback) => {
     const listener = (_event, rows) => callback(rows);
     ipcRenderer.on('activity:updated', listener);
