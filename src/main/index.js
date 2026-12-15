@@ -1,9 +1,11 @@
 const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
+const crypto = require('node:crypto');
 const { loadSettings, saveSettings, protectSecret, revealSecret } = require('./storage');
 const { checkGitHub } = require('./services/github');
 const { checkHandler } = require('./services/handler');
+const { checkLocalFolder } = require('./services/local-target');
 const { appendActivity, readActivity } = require('./storage/activity');
 
 let mainWindow;
@@ -11,8 +13,9 @@ let profileDir;
 
 function resolveProfileDir() {
   if (process.env.CLOUD_AGENT_PROFILE_DIR) return path.resolve(process.env.CLOUD_AGENT_PROFILE_DIR);
-  const base = app.isPackaged ? path.dirname(process.execPath) : app.getPath('userData');
-  return path.join(base, 'CloudAgentData');
+  const identity = app.isPackaged ? path.dirname(process.execPath) : app.getPath('userData');
+  const profileId = crypto.createHash('sha256').update(path.resolve(identity).toLowerCase()).digest('hex').slice(0, 20);
+  return path.join(app.getPath('appData'), 'Cloud Agent API', 'profiles', profileId);
 }
 
 function createWindow() {
@@ -107,6 +110,17 @@ ipcMain.handle('connection:github', async () => {
   appendActivity(profileDir, {
     type: result.ok ? 'success' : 'error',
     message: result.ok ? 'GitHub: подключение проверено' : `GitHub: ${result.message}`
+  });
+  broadcast('activity:updated', readActivity(profileDir, 10));
+  return result;
+});
+
+ipcMain.handle('connection:local', async () => {
+  const settings = loadSettings(profileDir);
+  const result = checkLocalFolder(settings.localFolder);
+  appendActivity(profileDir, {
+    type: result.ok ? 'success' : 'error',
+    message: result.ok ? 'Локальная папка: доступна для записи' : `Локальная папка: ${result.message}`
   });
   broadcast('activity:updated', readActivity(profileDir, 10));
   return result;
