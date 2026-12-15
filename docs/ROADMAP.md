@@ -23,7 +23,8 @@
 - [ ] Commit checkpoint only after full verification
 
 ## Milestone 3 — Recovery and notifications
-- [ ] Durable queue and per-file states
+- [x] Durable queue store with per-file status, retry count and upload offset persistence
+- [ ] Integrate queue with the live synchronization engine and restart recovery
 - [ ] Resume incomplete jobs after process or Windows restart
 - [ ] Exponential retry for transient network failures
 - [ ] Prevent duplicate simultaneous jobs per instance
