@@ -19,6 +19,7 @@ src/
     storage/
       index.js               Atomic settings persistence and DPAPI secret wrapper
       activity.js            Append-only activity history; UI reads at most 10 rows
+      queue-store.js          Durable per-file job state and restart recovery data
     services/
       github.js              GitHub repository metadata and connectivity
       handler.js             Existing PHP Site Files API v1 client
@@ -44,7 +45,7 @@ handlers/
 ## Planned synchronization modules
 
 - `services/sync-engine.js`: polling, commit comparison, change manifest and sequential application.
-- `services/queue-store.js`: durable job queue, per-file state and restart recovery.
+- `storage/queue-store.js`: durable job queue, per-file state and restart recovery data (storage module implemented; engine integration remains).
 - `services/local-target.js`: safe local writes, atomic replace and SHA-256 verification.
 - `services/hosting-target.js`: resumable uploads through `upload_begin/upload_chunk/upload_commit`.
 - `services/voice.js`: Windows speech notifications (test action implemented; sync-event announcements are wired with the sync engine).
