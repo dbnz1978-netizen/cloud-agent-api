@@ -49,6 +49,7 @@ function applySettings(settings) {
   $('repository').value = settings.repository || '';
   $('handler-url').value = settings.handlerUrl || '';
   $('local-folder').value = settings.localFolder || '';
+  $('voice-enabled').checked = settings.voiceEnabled !== false;
   document.querySelector(`input[name="mode"][value="${settings.mode || 'hosting'}"]`).checked = true;
   $('hosting-fields').classList.toggle('hidden', settings.mode === 'local');
   $('local-fields').classList.toggle('hidden', settings.mode !== 'local');
@@ -65,7 +66,8 @@ async function saveSettings() {
     handlerUrl: $('handler-url').value,
     handlerKey: $('handler-key').value,
     localFolder: $('local-folder').value,
-    mode: document.querySelector('input[name="mode"]:checked').value
+    mode: document.querySelector('input[name="mode"]:checked').value,
+    voiceEnabled: $('voice-enabled').checked
   };
   try {
     const saved = await window.cloudAgent.saveSettings(input);
@@ -133,6 +135,11 @@ $('download-handlers').addEventListener('click', async () => {
     $('sync-status').textContent = result.message;
     renderActivity([{ at: new Date().toISOString(), type: 'warning', message: result.message }]);
   }
+});
+
+$('test-voice').addEventListener('click', async () => {
+  const result = await window.cloudAgent.testVoice();
+  $('save-message').textContent = result.ok ? 'Голос работает.' : result.message;
 });
 
 $('open-guide').addEventListener('click', () => window.cloudAgent.openDocs('USER_GUIDE.md'));
