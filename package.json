@@ -9,7 +9,7 @@
     "dev": "electron .",
     "dist": "electron-builder --win nsis portable",
     "dist:dir": "electron-builder --win dir",
-    "check": "node --check src/main/index.js && node --check src/main/preload.js && node --check src/renderer/app.js",
+    "check": "node --check src/main/index.js && node --check src/main/preload.js && node --check src/main/storage/index.js && node --check src/main/storage/activity.js && node --check src/main/services/github.js && node --check src/main/services/handler.js && node --check src/main/services/local-target.js && node --check src/main/services/voice.js && node --check src/renderer/app.js && node --check scripts/package-handlers.js",
     "package:handlers": "node scripts/package-handlers.js",
     "pre-dist": "npm run package:handlers",
     "pre-dist:dir": "npm run package:handlers"
