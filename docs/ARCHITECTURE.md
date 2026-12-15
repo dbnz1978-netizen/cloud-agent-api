@@ -6,7 +6,7 @@
 - Electron main process owns filesystem access, secrets, network requests and native dialogs.
 - Renderer is isolated: no Node.js integration and no direct filesystem/network access.
 - IPC is limited to explicit operations exposed by preload.
-- Each copied packaged app directory receives its own `CloudAgentData` profile beside the executable.
+- Each packaged executable path is hashed to a separate profile under `%APPDATA%/Cloud Agent API/profiles/`. Copies launched from different folders therefore use separate settings and logs.
 - The app deliberately does not request a single-instance lock: independent copies may run side by side.
 
 ## Modules
