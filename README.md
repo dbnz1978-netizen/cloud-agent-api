@@ -36,7 +36,7 @@ Artifacts are written to `release/`.
 - One GitHub token with read access to the repositories it should monitor.
 - Hosting mode: HTTPS handler URL + handler API key.
 - Local mode: selected Windows folder; hosting credentials are not used.
-- Per-copy settings and profile data are stored beside the packaged executable, so separately copied app folders can run independently.
+- Per-copy settings and profile data are stored under `%APPDATA%/Cloud Agent API/profiles/` in a profile derived from the executable's folder, so separately copied app folders can run independently.
 - Secrets are encrypted using Windows DPAPI through Electron's `safeStorage` when available.
 - The UI has independent connection states and a live activity list limited to ten visible rows.
 
