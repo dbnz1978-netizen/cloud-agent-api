@@ -75,6 +75,23 @@
       <div class="settings-actions"><button id="save-settings" class="primary-button">Сохранить настройки</button><button id="test-voice" class="secondary-button">Проверить голос</button><span id="save-message" class="hint"></span></div>
     </section>
 
+    <section class="settings-panel hidden" id="guide-panel">
+      <div class="panel-heading"><div><h2>Инструкция по подключению</h2><p>GitHub, ключи доступа и установка обработчиков</p></div><button id="close-guide" class="small-icon">×</button></div>
+      <div class="guide-content">
+        <h3>1. Создание GitHub-ключа</h3>
+        <ol><li>Откройте GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens.</li><li>Создайте токен и выберите владельца репозиториев.</li><li>Для доступа ко всем репозиториям владельца выберите All repositories.</li><li>В правах Repository permissions задайте Contents: Read-only и Metadata: Read-only.</li><li>Скопируйте токен и вставьте его в настройки приложения. Полное значение GitHub повторно не показывает.</li></ol>
+        <h3>2. Подключение репозитория</h3>
+        <p>Введите полное имя репозитория в формате <code>владелец/название</code>, например <code>dbnz1978-netizen/cloud-agent-api</code>. Сохраните настройки и нажмите «Проверить» в карточке GitHub.</p>
+        <h3>3. Подключение хостинга</h3>
+        <ol><li>Скачайте ZIP с PHP-обработчиками, распакуйте три файла в корень сайта.</li><li>Откройте handler.php по HTTPS и выполните первичную настройку ключа, если она ещё не выполнена.</li><li>Скопируйте ключ обработчика, укажите HTTPS-адрес handler.php и ключ в настройках приложения.</li><li>Сохраните настройки и проверьте карточку «Хостинг».</li></ol>
+        <p class="guide-warning">Ключ обработчиков предоставляет широкие права на файлы сайта. Храните его в секрете. Ключ обновлятора — отдельный ключ, он не заменяет ключ handler.php.</p>
+        <h3>4. Локальное сохранение</h3>
+        <p>Выберите «Локальный компьютер», нажмите «Обзор…», укажите папку и сохраните настройки. Ключ обработчиков в этом режиме не используется.</p>
+        <h3>5. Проверка и уведомления</h3>
+        <p>Используйте индикаторы подключения. Голосовая проверка воспроизводится через установленный голос Windows. Живой отчёт показывает последние десять событий.</p>
+      </div>
+    </section>
+
     <section class="activity-panel">
       <div class="activity-heading"><h2>Живой отчёт</h2><span class="live-label"><i></i> LIVE · до 10 строк</span></div>
       <div id="activity-list" class="activity-list"><p class="empty">Ожидание событий…</p></div>
