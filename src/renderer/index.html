@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Agent API</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="window">
+    <header class="titlebar">
+      <div class="brand">
+        <div class="brand-icon">↥</div>
+        <div><h1>Cloud Agent API</h1><p>Автоматическая синхронизация с GitHub</p></div>
+      </div>
+      <div class="window-actions">
+        <button id="minimize" class="window-button" aria-label="Свернуть">—</button>
+        <button id="close" class="window-button close" aria-label="Закрыть">×</button>
+      </div>
+    </header>
+
+    <section class="overall">
+      <span id="overall-dot" class="dot neutral"></span>
+      <strong id="overall-status">Требуется настройка</strong>
+      <span class="overall-separator"></span>
+      <span id="overall-detail">Укажите репозиторий и способ сохранения</span>
+    </section>
+
+    <section class="connection-grid">
+      <article class="connection-card">
+        <div class="connection-icon github-icon">●</div>
+        <h2>GitHub</h2>
+        <p id="github-status" class="state neutral">Не проверен</p>
+        <button id="check-github" class="text-button">Проверить</button>
+      </article>
+      <article class="connection-card">
+        <div class="connection-icon host-icon">▤</div>
+        <h2>Хостинг</h2>
+        <p id="host-status" class="state neutral">Не настроен</p>
+        <button id="check-host" class="text-button">Проверить</button>
+      </article>
+      <article class="connection-card">
+        <div class="connection-icon folder-icon">▰</div>
+        <h2>Локальная папка</h2>
+        <p id="folder-status" class="state neutral">Не выбрана</p>
+        <button id="open-settings" class="text-button">Настроить</button>
+      </article>
+    </section>
+
+    <section class="setup-panel">
+      <div class="panel-heading"><span class="book-icon">▣</span><div><h2>Быстрый старт</h2><p>Настройте подключение за несколько шагов</p></div></div>
+      <ol>
+        <li>Создайте GitHub Personal Access Token с правом Contents: Read-only.</li>
+        <li>Укажите репозиторий, GitHub-токен и способ сохранения.</li>
+        <li>Для хостинга установите PHP-обработчики и укажите HTTPS-адрес и ключ.</li>
+      </ol>
+      <button id="open-guide" class="link-button">Полная инструкция →</button>
+    </section>
+
+    <section class="settings-panel hidden" id="settings-panel">
+      <div class="panel-heading"><div><h2>Настройки подключения</h2><p>Секреты сохраняются в защищённом хранилище Windows</p></div><button id="close-settings" class="small-icon">×</button></div>
+      <label>GitHub-репозиторий <input id="repository" placeholder="владелец/название"></label>
+      <label>GitHub Personal Access Token <input id="github-token" type="password" placeholder="ghp_… (оставьте пустым, чтобы сохранить прежний)"></label>
+      <div class="mode-row"><label class="radio-label"><input type="radio" name="mode" value="hosting" checked> Хостинг</label><label class="radio-label"><input type="radio" name="mode" value="local"> Локальный компьютер</label></div>
+      <div id="hosting-fields">
+        <label>HTTPS-адрес handler.php <input id="handler-url" placeholder="https://example.com/handler.php"></label>
+        <label>Ключ обработчиков <input id="handler-key" type="password" placeholder="Оставьте пустым, чтобы сохранить прежний"></label>
+      </div>
+      <div id="local-fields" class="hidden">
+        <label>Папка синхронизации <div class="folder-picker"><input id="local-folder" readonly placeholder="Выберите папку"><button id="choose-folder" class="secondary-button">Обзор…</button></div></label>
+      </div>
+      <div class="settings-actions"><button id="save-settings" class="primary-button">Сохранить настройки</button><span id="save-message" class="hint"></span></div>
+    </section>
+
+    <section class="activity-panel">
+      <div class="activity-heading"><h2>Живой отчёт</h2><span class="live-label"><i></i> LIVE · до 10 строк</span></div>
+      <div id="activity-list" class="activity-list"><p class="empty">Ожидание событий…</p></div>
+    </section>
+
+    <footer class="statusbar">
+      <span id="last-check">Последняя проверка: —</span><span class="divider"></span>
+      <span id="file-count">Файлов: 0</span><span class="divider"></span>
+      <span id="sync-status">Синхронизация не запущена</span>
+      <button id="download-handlers" class="download-button">↓ Скачать обработчики</button>
+    </footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
