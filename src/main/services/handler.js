@@ -17,7 +17,7 @@ async function handlerRequest(handlerUrl, apiKey, payload) {
     signal: AbortSignal.timeout(20000)
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok || data.ok === false) {
+  if (!response.ok || data.ok !== true) {
     throw new Error(data.message || `Обработчик вернул HTTP ${response.status}`);
   }
   return data;
