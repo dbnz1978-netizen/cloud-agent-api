@@ -36,7 +36,7 @@ function updateOverall() {
   const githubOk = $('github-status').classList.contains('ok');
   const mode = document.querySelector('input[name="mode"]:checked')?.value || currentSettings.mode || 'hosting';
   const destinationOk = mode === 'local'
-    ? Boolean($('local-folder').value)
+    ? $('folder-status').classList.contains('ok')
     : $('host-status').classList.contains('ok');
   const allOk = githubOk && destinationOk;
   $('overall-dot').className = 'dot ' + (allOk ? 'ok' : 'neutral');
@@ -54,7 +54,7 @@ function applySettings(settings) {
   $('local-fields').classList.toggle('hidden', settings.mode !== 'local');
   setState('github-status', 'neutral', settings.githubTokenSaved ? 'Требует проверки' : 'Не настроен');
   setState('host-status', 'neutral', settings.handlerKeySaved ? 'Требует проверки' : 'Не настроен');
-  setState('folder-status', settings.localFolder ? 'ok' : 'neutral', settings.localFolder ? 'Выбрана' : 'Не выбрана');
+  setState('folder-status', settings.localFolder ? 'neutral' : 'neutral', settings.localFolder ? 'Требует проверки' : 'Не выбрана');
   updateOverall();
 }
 
@@ -107,9 +107,22 @@ $('check-github').addEventListener('click', async () => {
 });
 
 $('check-host').addEventListener('click', async () => {
+  if (document.querySelector('input[name="mode"]:checked').value === 'local') {
+    setState('host-status', 'neutral', 'Не используется');
+    updateOverall();
+    return;
+  }
   setState('host-status', 'neutral', 'Проверка…');
   const result = await window.cloudAgent.checkHandler();
   setState('host-status', result.ok ? 'ok' : 'bad', result.ok ? 'Доступен' : result.message);
+  $('last-check').textContent = 'Последняя проверка: ' + new Date().toLocaleTimeString('ru-RU');
+  updateOverall();
+});
+
+$('check-local').addEventListener('click', async () => {
+  setState('folder-status', 'neutral', 'Проверка…');
+  const result = await window.cloudAgent.checkLocalFolder();
+  setState('folder-status', result.ok ? 'ok' : 'bad', result.ok ? 'Доступна' : result.message);
   $('last-check').textContent = 'Последняя проверка: ' + new Date().toLocaleTimeString('ru-RU');
   updateOverall();
 });
