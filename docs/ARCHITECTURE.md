@@ -22,6 +22,8 @@ src/
     services/
       github.js              GitHub repository metadata and connectivity
       handler.js             Existing PHP Site Files API v1 client
+      local-target.js         Local folder access and writeability check
+      voice.js                Windows System.Speech integration
   renderer/
     index.html               Compact application layout
     styles.css               Dark single-color visual system
@@ -45,7 +47,7 @@ handlers/
 - `services/queue-store.js`: durable job queue, per-file state and restart recovery.
 - `services/local-target.js`: safe local writes, atomic replace and SHA-256 verification.
 - `services/hosting-target.js`: resumable uploads through `upload_begin/upload_chunk/upload_commit`.
-- `services/voice.js`: Windows speech notifications.
+- `services/voice.js`: Windows speech notifications (test action implemented; sync-event announcements are wired with the sync engine).
 - `services/handler-package.js`: verify and export the exact PHP handler package as ZIP.
 
 The first implementation must never advance the last-synced commit until every changed file and deletion has been verified at the destination.
