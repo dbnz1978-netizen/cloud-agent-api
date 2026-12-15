@@ -142,7 +142,8 @@ $('test-voice').addEventListener('click', async () => {
   $('save-message').textContent = result.ok ? 'Голос работает.' : result.message;
 });
 
-$('open-guide').addEventListener('click', () => window.cloudAgent.openDocs('USER_GUIDE.md'));
+$('open-guide').addEventListener('click', () => $('guide-panel').classList.remove('hidden'));
+$('close-guide').addEventListener('click', () => $('guide-panel').classList.add('hidden'));
 
 (async () => {
   const state = await window.cloudAgent.getState();
