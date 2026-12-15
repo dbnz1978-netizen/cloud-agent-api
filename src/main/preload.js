@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('cloudAgent', {
   chooseFolder: () => ipcRenderer.invoke('folder:choose'),
   checkGitHub: () => ipcRenderer.invoke('connection:github'),
   checkHandler: () => ipcRenderer.invoke('connection:handler'),
+  checkLocalFolder: () => ipcRenderer.invoke('connection:local'),
   downloadHandlers: () => ipcRenderer.invoke('handlers:download'),
   openHandlersFolder: () => ipcRenderer.invoke('handlers:open-folder'),
   openDocs: (page) => ipcRenderer.invoke('docs:open', page),
