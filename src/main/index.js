@@ -6,6 +6,7 @@ const { loadSettings, saveSettings, protectSecret, revealSecret } = require('./s
 const { checkGitHub } = require('./services/github');
 const { checkHandler } = require('./services/handler');
 const { checkLocalFolder } = require('./services/local-target');
+const { speakWindows } = require('./services/voice');
 const { appendActivity, readActivity } = require('./storage/activity');
 
 let mainWindow;
@@ -168,4 +169,5 @@ ipcMain.handle('docs:open', async (_event, page) => {
   return true;
 });
 
+ipcMain.handle('voice:test', async () => speakWindows('Проверка голосовых уведомлений Cloud Agent API.'));
 ipcMain.handle('activity:list', () => readActivity(profileDir, 10));
