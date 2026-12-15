@@ -8,6 +8,8 @@
 - [x] Per-copy profile directory
 - [x] Encrypted secret persistence through Windows safeStorage
 - [x] Activity history with a ten-row UI limit
+- [x] Windows speech synthesis service and test button
+- [x] In-app setup guide and local folder access check
 - [x] Setup and security documentation
 - [ ] Include and verify the original PHP handler files in the distributable ZIP
 
@@ -25,7 +27,7 @@
 - [ ] Resume incomplete jobs after process or Windows restart
 - [ ] Exponential retry for transient network failures
 - [ ] Prevent duplicate simultaneous jobs per instance
-- [ ] Windows speech notifications in Russian
+- [ ] Speak sync lifecycle events in Russian (changes found, upload complete, errors)
 - [ ] Live event stream capped at ten visible rows
 
 ## Milestone 4 — Release validation
