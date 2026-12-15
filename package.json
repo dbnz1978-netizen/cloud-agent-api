@@ -1,0 +1,48 @@
+{
+  "name": "cloud-agent-api",
+  "version": "0.1.0",
+  "description": "Windows desktop app for synchronizing GitHub repositories with hosting or a local folder.",
+  "main": "src/main/index.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist": "electron-builder --win nsis portable",
+    "dist:dir": "electron-builder --win dir",
+    "check": "node --check src/main/index.js && node --check src/main/preload.js && node --check src/renderer/app.js"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "ru.cloudagent.api",
+    "productName": "Cloud Agent API",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "docs/**/*",
+      "handlers/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "Cloud-Agent-API-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "Cloud-Agent-API-${version}-portable.${ext}"
+    }
+  }
+}
