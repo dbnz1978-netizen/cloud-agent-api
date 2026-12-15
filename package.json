@@ -9,11 +9,15 @@
     "dev": "electron .",
     "dist": "electron-builder --win nsis portable",
     "dist:dir": "electron-builder --win dir",
-    "check": "node --check src/main/index.js && node --check src/main/preload.js && node --check src/renderer/app.js"
+    "check": "node --check src/main/index.js && node --check src/main/preload.js && node --check src/renderer/app.js",
+    "package:handlers": "node scripts/package-handlers.js",
+    "pre-dist": "npm run package:handlers",
+    "pre-dist:dir": "npm run package:handlers"
   },
   "devDependencies": {
     "electron": "^39.0.0",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "archiver": "^7.0.1"
   },
   "build": {
     "appId": "ru.cloudagent.api",
@@ -44,5 +48,8 @@
     "portable": {
       "artifactName": "Cloud-Agent-API-${version}-portable.${ext}"
     }
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
